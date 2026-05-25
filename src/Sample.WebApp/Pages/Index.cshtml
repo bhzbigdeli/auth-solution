@@ -1,0 +1,42 @@
+@page
+@model Sample.WebApp.Pages.IndexModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sample Web App</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; }
+        .box { background: #f4f4f5; border-radius: 8px; padding: 1.25rem; }
+        button, .btn { font-size: 1rem; padding: .5rem 1rem; border-radius: 6px; border: 0; cursor: pointer; }
+        .primary { background: #2563eb; color: white; }
+        .danger { background: #dc2626; color: white; }
+        pre { background: #18181b; color: #e4e4e7; padding: 1rem; border-radius: 6px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>Sample Web App</h1>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="box">
+            <p>Signed in as <strong>@User.Identity.Name</strong></p>
+            <form method="post" action="/logout">
+                <button class="btn danger" type="submit">Sign out</button>
+            </form>
+        </div>
+
+        <h2>Your claims</h2>
+        <pre>@string.Join("\n", User.Claims.Select(c => $"{c.Type} = {c.Value}"))</pre>
+    }
+    else
+    {
+        <div class="box">
+            <p>You're not signed in.</p>
+            <a class="btn primary" href="/login">Sign in</a>
+        </div>
+    }
+</body>
+</html>
